@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kyle Downing, Software Engineer</title>
-<meta name="description" content="Kyle Downing, software engineer and Master's student in Computer Science at Western Washington University. Research tools, full-stack web applications, and applied LLM work.">
+<title>Kyle Downing, Aspiring Software Engineer</title>
+<meta name="description" content="Kyle Downing, aspiring software engineer. Master's graduate in Computer Science at Western Washington University.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,6 +42,12 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 img{max-width:100%;display:block;}
+.responsive-image{
+  width:75%;height:auto;
+  max-width:100%;display:block;margin:auto;
+  object-fit:contain;object-position:center;
+  padding:clamp(0.5rem,2vw,1.5rem);
+}
 a{color:var(--glacier-deep);text-decoration-thickness:1px;text-underline-offset:3px;}
 a:hover{color:var(--ink);}
 :focus-visible{outline:2px solid var(--glacier);outline-offset:3px;border-radius:2px;}
@@ -71,11 +77,31 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + 1rem);}
 }
 @supports not (backdrop-filter:blur(2px)){ .nav{background:var(--paper);} }
 .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:.75rem;height:var(--nav-h);}
+@keyframes cursor-blink {
+  0%, 49% { opacity:1; }
+  50%, 100% { opacity:0; }
+}
 .nav-mark{
   display:inline-flex;align-items:center;justify-content:center;
-  width:2.25rem;height:2.25rem;margin-left:-.4rem;border-radius:4px;overflow:hidden;flex:none;
+  padding:.5rem .6rem;border-radius:4px;overflow:hidden;flex:none;
   color:var(--ink);text-decoration:none;
   transition:color .18s ease, background-color .18s ease;
+}
+.nav-mark-text{
+  display:inline-block;white-space:nowrap;
+  font-family:'Archivo','Helvetica Neue',Arial,sans-serif;
+  font-weight:600;font-size:.9375rem;font-stretch:110%;
+  position:relative;
+  min-height:1.2em;
+}
+.nav-mark-text::after{
+  content:'█';position:absolute;left:100%;margin-left:.15em;
+  font-size:.8em;
+  opacity:0;
+}
+.nav-mark-text.typing::after{
+  animation:cursor-blink 0.6s infinite;
+  opacity:1;
 }
 .nav-mark .material-symbols-rounded{font-size:28px;}
 .nav-mark:hover{color:var(--glacier-deep);background:var(--paper-raised);}
@@ -245,12 +271,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;justify-content:space
 <nav class="nav">
   <div class="wrap nav-inner">
     <a class="nav-mark" href="#top" aria-label="Kyle Downing, back to top">
-      <span class="material-symbols-rounded" aria-hidden="true">data_object</span>
+      <span class="nav-mark-text"></span>
     </a>
     <div class="nav-links">
       <a href="#about">About</a>
       <a href="#work">Work</a>
-      <a href="#toolkit">Toolkit</a>
+      <a href="#toolkit">Tools</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
@@ -273,18 +299,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;justify-content:space
     <h1 class="reveal"><span>Kyle</span><span>Downing</span></h1>
     <div class="hero-rule reveal reveal-2"></div>
     <p class="hero-lede reveal reveal-2">
-      Software engineer building research tools and full-stack web applications.
+      Aspiring Software Engineer.
     </p>
     <p class="hero-sub reveal reveal-3">
-      Master's student in Computer Science at
-      <a href="https://cs.wwu.edu" target="_blank" rel="noopener">Western Washington University</a>,
-      with expected graduation in December 2026. Based near Seattle, Washington, and open to
+      Master's graduate in Computer Science from
+      <a href="https://cs.wwu.edu" target="_blank" rel="noopener">Western Washington University</a>. Based near Seattle, Washington, and open to
       software engineering roles starting January 2027.
     </p>
     <div class="actions reveal reveal-3">
       <a class="btn btn-solid" href="resources/KyleDowningResume.pdf" target="_blank" rel="noopener">
         <span class="material-symbols-rounded" aria-hidden="true">description</span>
-        Read my resume
+        My Resume
       </a>
       <a class="btn btn-quiet" href="#work">See my work</a>
     </div>
@@ -315,24 +340,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;justify-content:space
           Outside of school I skateboard, lift, and shoot photography.
         </p>
 
-        <dl class="facts">
-          <div class="fact">
-            <dt>Current</dt>
-            <dd>Master's in Computer Science, Western Washington University. Expected December 2026.</dd>
-          </div>
-          <div class="fact">
-            <dt>Previous</dt>
-            <dd>BS in Computer Science, Western Washington University, [2025]</dd>
-          </div>
-          <div class="fact">
-            <dt>Coursework</dt>
-            <dd>Algorithms, Database Systems, Operating Systems, Computer Networks, Cryptography</dd>
-          </div>
-          <div class="fact">
-            <dt>Looking for</dt>
-            <dd>Backend, full-stack, or data infrastructure roles in the United States</dd>
-          </div>
-        </dl>
       </div>
     </div>
   </div>
@@ -341,13 +348,42 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;justify-content:space
 <!-- ================= WORK ================= -->
 <section class="section" id="work">
   <div class="wrap">
-    <h2 class="section-title">Selected work</h2>
+    <h2 class="section-title">Selected Projects and Experience</h2>
+
+    <article class="project">
+      <div class="project-head">
+        <h3>Web Developer and Data Support</h3>
+        <p class="project-meta">Web Development and Design, Jan 2026 to Dec 2026<br>Western Washington University, Sustainability Engagement Institute</p>
+        <a class="project-link" href="https://sustain.wwu.edu" target="_blank" rel="noopener">
+          sustain.wwu.edu
+          <span class="material-symbols-rounded" aria-hidden="true">north_east</span>
+        </a>
+        <img src="resources/sustain.png" class="responsive-image">
+      </div>
+      <div class="project-body">
+        <p>
+          A web application that lets autism researchers query their study database directly.
+          Before it was built, every new question required someone on the team to write a one-off
+          SQL query by hand.
+        </p>
+        <ul>
+          <li>Maintained 500-600+ <strong>WCAG 2.1 AA</strong> compliant accessible pages for a site reaching 1,000+ monthly visitors, translating stakeholder requirements into website improvements.</li>
+          <li>Built <strong>Power BI</strong> dashboards tracking 10 campus sustainability metrics, transforming raw operational datasets into interactive reports used by campus leadership to monitor progress of WWU’s Sustainability Action Plan.</li>
+          <li>Automated website content audits with a <strong>Python</strong> ETL pipeline that parses the ~600 page XML sitemap and flags outdated content and generates a searchable inventory replacing a manual workflow that took over 1 hour.</li>
+        </ul>
+        <p class="stack">HTML/CSS/JS, Drupal CMS, Microsoft 365, PowerBI, Design</p>
+      </div>
+    </article>
 
     <article class="project">
       <div class="project-head">
         <h3>Autism Research Collaboration</h3>
-        <p class="project-meta">Full-stack developer, Sept 2024 to Mar 2025<br>Team of 4, WWU Computer Science</p>
+        <p class="project-meta">Full-stack Development, Sept 2024 to Mar 2025<br>Team of 4, WWU Computer Science</p>
+        <a class="project-link" href="https://arc.cs.wwu.edu" target="_blank" rel="noopener">
+          arc.cs.wwu.edu
+          <span class="material-symbols-rounded" aria-hidden="true">north_east</span>
         </a>
+        <img src="resources/arc.png" class="responsive-image">
       </div>
       <div class="project-body">
         <p>
@@ -368,7 +404,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;justify-content:space
     <article class="project">
       <div class="project-head">
         <h3>Lightning Network research</h3>
-        <p class="project-meta">Graduate research, 2025 to present<br>[Advised by Prof. X], WWU Computer Science</p>
+        <p class="project-meta">Graduate research, 2025 to 2026<br>WWU Computer Science</p>
+        <img src="resources/lightning.png" class="responsive-image">
       </div>
       <div class="project-body">
         <p>
@@ -382,13 +419,38 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;justify-content:space
           <li>Built a <strong>discrete-event Lightning Network simulator</strong> in Python with no dependencies outside the standard library, modeling directional channel policies, <strong>HTLC atomicity</strong>, balance conservation, and route learning over synthetic <strong>Watts-Strogatz topologies</strong>.</li>
           <li>Designed <strong>FLEX</strong>, a fee controller that pivots its fee curve on a user-specified target balance and discounts a channel only if it passes an <strong>edge betweenness centrality</strong> condition, leaving the rest at their original prices.</li>
           <li>Evaluated FLEX against no intervention, cyclic rebalancing, and an unconditional fee controller across three capacity classes and 10 seeds each. FLEX restored drained channels fastest in every class, at <strong>650, 1,690, and 4,650 transactions</strong>.</li>
-          <li>FLEX earned more in <strong>all 30 paired runs</strong>, finishing the median class at <strong>236,839 sat</strong> net against 215,796 for the unconditional controller and 79,809 for cyclic rebalancing. Since both fee schemes apply identical fee magnitudes, the margin comes entirely from the discounts the condition withheld, at no cost to recovery speed.</li>
         </ul>
         <p class="stack">Python, discrete-event simulation, graph algorithms, matplotlib, LaTeX</p>
       </div>
     </article>
 
     <article class="project">
+      <div class="project-head">
+        <h3>Classroom Communication Aid</h3>
+        <p class="project-meta">Backend developer, <br>Team of 4, WWU Computer Science CSCI-536</p>
+        <a class="project-link" href="https://classroomcommunicationaide.github.io" target="_blank" rel="noopener">
+          classroomcommunicationaide.github.io
+          <span class="material-symbols-rounded" aria-hidden="true">north_east</span>
+        </a>
+        <img src="resources/cca.png" class="responsive-image">
+      </div>
+      <div class="project-body">
+        <p>
+          A messaging platform for English language learners, their teachers, and their families,
+          built to address UN Sustainable Development Goals 4 and 10. Teachers and families frequently
+          share no common language, so routine school communication becomes a challenge.
+        </p>
+        <ul>
+          <li>Designed the <strong>PostgreSQL schema</strong> covering users, classrooms, and message threads.</li>
+          <li>Implemented <strong>authentication</strong> with <strong>JWT</strong> sessions and <strong>OAuth</strong> sign-in.</li>
+          <li>Added <strong>role-based access control</strong> so teachers, students, and guardians each receive a different view of the same data.</li>
+          <li>Built the <strong>Node.js API layer</strong> that the client uses to send and retrieve messages.</li>
+        </ul>
+        <p class="stack">Node.js, PostgreSQL, JWT, OAuth, Git</p>
+      </div>
+    </article>
+
+    <!--<article class="project">
       <div class="project-head">
         <h3>WWU Committee Finder</h3>
         <p class="project-meta">Backend developer, [2025]<br>Team of [4], WWU Computer Science</p>
@@ -408,33 +470,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;justify-content:space
         </ul>
         <p class="stack">React, Python, web scraping, LLM integration, Git</p>
       </div>
-    </article>
-
-    <article class="project">
-      <div class="project-head">
-        <h3>Classroom Communication Aid</h3>
-        <p class="project-meta">Backend developer, [2025 to present]<br>Team of [4], WWU Computer Science</p>
-        <a class="project-link" href="https://classroomcommunicationaide.github.io" target="_blank" rel="noopener">
-          classroomcommunicationaide.github.io
-          <span class="material-symbols-rounded" aria-hidden="true">north_east</span>
-        </a>
-      </div>
-      <div class="project-body">
-        <p>
-          A messaging platform for English language learners, their teachers, and their families,
-          built against UN Sustainable Development Goals 4 and 10. Teachers and families frequently
-          share no common language, so routine school communication does not reach the people it is
-          meant for.
-        </p>
-        <ul>
-          <li>Designed the <strong>PostgreSQL schema</strong> covering users, classrooms, and message threads.</li>
-          <li>Implemented <strong>authentication</strong> with <strong>JWT</strong> sessions and <strong>OAuth</strong> sign-in.</li>
-          <li>Added <strong>role-based access control</strong> so teachers, students, and guardians each receive a different view of the same data.</li>
-          <li>Built the <strong>Node.js API layer</strong> that the client uses to send and retrieve messages.</li>
-        </ul>
-        <p class="stack">Node.js, PostgreSQL, JWT, OAuth, Git</p>
-      </div>
-    </article>
+    </article>-->
 
   </div>
 </section>
@@ -446,7 +482,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;justify-content:space
     <div class="toolkit">
       <div class="tool-row">
         <h3>Languages</h3>
-        <p>Python, Java, JavaScript, SQL, C, HTML and CSS</p>
+        <p>Python, Java, JavaScript, Typescript, SQL, C, HTML/CSS/JS</p>
       </div>
       <div class="tool-row">
         <h3>Frameworks and libraries</h3>
@@ -454,19 +490,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;justify-content:space
       </div>
       <div class="tool-row">
         <h3>Data</h3>
-        <p>PostgreSQL, SQLite, relational schema design, scraping and ETL pipelines</p>
+        <p>PostgreSQL, SQLite, MySQL, relational schema design</p>
       </div>
       <div class="tool-row">
         <h3>Infrastructure and tooling</h3>
-        <p>Git and GitHub, Linux, REST API design</p>
-      </div>
-      <div class="tool-row">
-        <h3>Practices</h3>
-        <p>Code review, Agile sprints, technical documentation, stakeholder demos</p>
-      </div>
-      <div class="tool-row">
-        <h3>Focus areas</h3>
-        <p>Algorithms and data structures, data visualization, LLM integration, web scraping, authentication and authorization</p>
+        <p>Git & GitHub, Linux, REST API design, CI/CD</p>
       </div>
     </div>
   </div>
@@ -478,7 +506,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;justify-content:space
     <h2 class="section-title">Get in touch</h2>
     <p class="contact-note">
       I am looking for software engineering roles starting January 2027. Email is the fastest
-      way to reach me, and I reply within a day.
+      way to reach me!
     </p>
     <a class="mail" href="mailto:kyleshinya@gmail.com">kyleshinya@gmail.com</a>
     <div class="elsewhere">
@@ -524,6 +552,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;justify-content:space
       .catch(function(){ setIcons(false); });
     setTimeout(function(){ setIcons(false); }, 3000);
   } else { setIcons(false); }
+
+  /* Typing animation for nav logo */
+  var textEl = document.querySelector('.nav-mark-text');
+  var fullText = '{ Kyle Downing }';
+  var charIndex = 0;
+  textEl.classList.add('typing');
+
+  function typeChar(){
+    if (charIndex < fullText.length){
+      textEl.textContent += fullText[charIndex];
+      charIndex++;
+      setTimeout(typeChar, 75);
+    } else {
+      textEl.classList.remove('typing');
+    }
+  }
+  typeChar();
 
   /* Reading progress in the nav rule */
   var bar = document.querySelector('.progress'), ticking = false;
