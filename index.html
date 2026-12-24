@@ -77,9 +77,16 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + 1rem);}
 }
 @supports not (backdrop-filter:blur(2px)){ .nav{background:var(--paper);} }
 .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:.75rem;height:var(--nav-h);}
-@keyframes cursor-blink {
-  0%, 49% { opacity:1; }
-  50%, 100% { opacity:0; }
+@keyframes typing {
+  from { width:0; }
+  to { width:100%; }
+}
+@keyframes cursor-blink-then-stay {
+  0%, 24% { opacity:1; }
+  25%, 49% { opacity:0; }
+  50%, 74% { opacity:1; }
+  75%, 99% { opacity:0; }
+  100% { opacity:1; }
 }
 .nav-mark{
   display:inline-flex;align-items:center;justify-content:center;
@@ -88,20 +95,16 @@ section[id],header[id]{scroll-margin-top:calc(var(--nav-h) + 1rem);}
   transition:color .18s ease, background-color .18s ease;
 }
 .nav-mark-text{
-  display:inline-block;white-space:nowrap;
+  display:inline-block;overflow:hidden;white-space:nowrap;
   font-family:'Archivo','Helvetica Neue',Arial,sans-serif;
   font-weight:600;font-size:.9375rem;font-stretch:110%;
+  animation:typing 2s steps(16) forwards;
   position:relative;
-  min-height:1.2em;
 }
 .nav-mark-text::after{
-  content:'█';position:absolute;left:100%;margin-left:.15em;
+  content:'█';position:absolute;right:-0.4em;
+  animation:cursor-blink 1s infinite;
   font-size:.8em;
-  opacity:0;
-}
-.nav-mark-text.typing::after{
-  animation:cursor-blink 0.6s infinite;
-  opacity:1;
 }
 .nav-mark .material-symbols-rounded{font-size:28px;}
 .nav-mark:hover{color:var(--glacier-deep);background:var(--paper-raised);}
@@ -271,7 +274,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;justify-content:space
 <nav class="nav">
   <div class="wrap nav-inner">
     <a class="nav-mark" href="#top" aria-label="Kyle Downing, back to top">
-      <span class="nav-mark-text"></span>
+      <span class="nav-mark-text">{ Kyle Downing }</span>
     </a>
     <div class="nav-links">
       <a href="#about">About</a>
@@ -326,18 +329,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;justify-content:space
       </div>
       <div class="about-prose">
         <p>
-          I am a computer science student at Western Washington University, currently working on my
-          master's degree. Most of my experience so far is in university research software, where a
-          faculty member or research group has a vision and needs an application to implement it.
+          I am a computer science graduate from Western Washington University, earning my B.S. in 2025 and my M.S. in 2026.
+          During my time at Western, I worked on academic projects, undergraduate research projects, web development for a school organization,
+          and my gradaute resarch. I have worked with a variety of technology, but focus on developing full-stack applications that solve problems with
+          novel solutions for real people.
         </p>
         <p>
-          I work on features end to end, covering the database schema, the API, and the interface.
-          My projects have all been small teams under faculty supervision, so I am used to code
-          review, weekly demos to the people who will use the software, and documenting systems
-          well enough that the next group of students can pick them up.
+          I enjoy this field as I am able to focus on creating new things, allowing my creativity to flourish while providing value. Following my graduation,
+          I have began looking for full-time software engineering opportunities but welcome any opportunity to contribute in my community and into organizations that I am passionate about.
         </p>
         <p>
-          Outside of school I skateboard, lift, and shoot photography.
+          Outside of my professional life, I enjoy the outdoors, staying active, and playing chess.
         </p>
 
       </div>
@@ -353,7 +355,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;justify-content:space
     <article class="project">
       <div class="project-head">
         <h3>Web Developer and Data Support</h3>
-        <p class="project-meta">Web Development and Design, Jan 2026 to Dec 2026<br>Western Washington University, Sustainability Engagement Institute</p>
+        <p class="project-meta">Web Development and Design, Jan 2026 to Dec 2026<br>WWU, Sustainability Engagement Institute</p>
         <a class="project-link" href="https://sustain.wwu.edu" target="_blank" rel="noopener">
           sustain.wwu.edu
           <span class="material-symbols-rounded" aria-hidden="true">north_east</span>
@@ -362,9 +364,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;justify-content:space
       </div>
       <div class="project-body">
         <p>
-          A web application that lets autism researchers query their study database directly.
-          Before it was built, every new question required someone on the team to write a one-off
-          SQL query by hand.
+          
         </p>
         <ul>
           <li>Maintained 500-600+ <strong>WCAG 2.1 AA</strong> compliant accessible pages for a site reaching 1,000+ monthly visitors, translating stakeholder requirements into website improvements.</li>
@@ -390,17 +390,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;justify-content:space
           A web application that lets autism researchers query their study database directly.
           Before it was built, every new question required someone on the team to write a one-off
           SQL query by hand.
+          A web application that lets autism researchers and the public query their a database of thousands of autism research papers directly,
+          cutting down time required for early analysis stages of literature review and research domain conception, and serving as a resource for
+          the public to find reputable information related to autism spectrum disorder.
         </p>
         <ul>
-          <li>Built the <strong>Flask REST API</strong> and designed the <strong>SQLite schema</strong> behind it.</li>
-          <li>Implemented a <strong>parameterized query layer</strong> so researchers can filter the dataset without writing SQL and without exposing the database to injection.</li>
-          <li>Built the <strong>React dashboard</strong> that turns any query result into a chart, including the state management for filter selection and chart rendering.</li>
-          <li>Wrote the setup documentation and handed the codebase off to the next student team.</li>
+          <li>Built a full-stack research library <strong>(React, TypeScript, Flask REST API, SQLite)</strong> that lets researchers and the public search and filter 3,000+ autism research papers, contributing across the software development lifecycle from requirements and design through release.</li>
+          <li>Designed a <strong>Flask REST API</strong> and <strong>SQL</strong> schema that returns filtered search results in under 1 second, and supports ongoing ingestion of new articles.</li>
+          <li>Worked on a team of 4, participating in planning, demos, while leading frontend development, building <strong>Recharts</strong> visualizations and configuration interfaces that show research trends by geography, author, and domain.</li>
+          <li>Automated deployment to a <strong>Linux</strong> server behind an <strong>Nginx</strong> reverse proxy, reducing the release time from minutes to seconds.</li>
         </ul>
         <p class="stack">React, Flask, Python, SQLite, Git</p>
       </div>
     </article>
-
+    
     <article class="project">
       <div class="project-head">
         <h3>Lightning Network research</h3>
@@ -409,11 +412,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;justify-content:space
       </div>
       <div class="project-body">
         <p>
-          Lightning Network channels drain in one direction as payments route through them, and a
-          one-sided channel stops forwarding. The standard remedy is cyclic rebalancing, which
+          Lightning Network channels drain in one direction as payments route through them, limiting a channels forwarding ability. The standard remedy is cyclic rebalancing, which
           refills a channel with a circular self-payment and pays routing fees to do it. This
-          research asks whether a node can instead refill its channels by repricing its own
-          outbound fees and letting organic traffic do the work.
+          research investigates whether a node can instead refill its channels by tuning its own
+          outbound fees and attracting organic traffic do support rebalancing.
         </p>
         <ul>
           <li>Built a <strong>discrete-event Lightning Network simulator</strong> in Python with no dependencies outside the standard library, modeling directional channel policies, <strong>HTLC atomicity</strong>, balance conservation, and route learning over synthetic <strong>Watts-Strogatz topologies</strong>.</li>
@@ -552,23 +554,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;justify-content:space
       .catch(function(){ setIcons(false); });
     setTimeout(function(){ setIcons(false); }, 3000);
   } else { setIcons(false); }
-
-  /* Typing animation for nav logo */
-  var textEl = document.querySelector('.nav-mark-text');
-  var fullText = '{ Kyle Downing }';
-  var charIndex = 0;
-  textEl.classList.add('typing');
-
-  function typeChar(){
-    if (charIndex < fullText.length){
-      textEl.textContent += fullText[charIndex];
-      charIndex++;
-      setTimeout(typeChar, 75);
-    } else {
-      textEl.classList.remove('typing');
-    }
-  }
-  typeChar();
 
   /* Reading progress in the nav rule */
   var bar = document.querySelector('.progress'), ticking = false;
